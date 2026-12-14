@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Драматичный фикус — симулятор датчика</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Драматичный фикус</h1>
+      <p class="subtitle">Симулятор датчика влажности почвы</p>
+      <p id="connection" role="status">Подключение к панели…</p>
+    </header>
+
+    <section class="panel">
+      <label for="plants">Фикус пользователя</label>
+      <select id="plants" disabled></select>
+      <p id="empty" hidden>Запустите бота и отправьте /start</p>
+    </section>
+
+    <div id="plant-view" hidden>
+      <div class="columns">
+        <section class="panel" aria-labelledby="humidity-title">
+          <div class="section-heading">
+            <h2 id="humidity-title">Влажность почвы</h2>
+            <span id="status" class="badge"></span>
+          </div>
+          <p id="humidity" class="reading"></p>
+          <progress id="progress" max="100" value="0" aria-labelledby="humidity-title"></progress>
+          <dl>
+            <div><dt>Уровень драмы</dt><dd id="drama"></dd></div>
+            <div><dt>Последнее изменение</dt><dd><time id="updated"></time></dd></div>
+          </dl>
+        </section>
+
+        <section class="panel" aria-labelledby="sensor-title">
+          <h2 id="sensor-title">Управление датчиком</h2>
+          <fieldset id="controls" disabled>
+            <div class="slider-label">
+              <label for="slider">Новая влажность</label>
+              <output id="preview" for="slider"></output>
+            </div>
+            <input id="slider" type="range" min="0" max="100" step="1">
+            <button type="button" class="primary" id="set">Установить влажность</button>
+            <div class="actions">
+              <button type="button" id="water">Полить</button>
+              <button type="button" id="dry">Высушить</button>
+            </div>
+          </fieldset>
+          <p id="action-error" role="alert" hidden></p>
+        </section>
+      </div>
+
+      <section class="panel history" aria-labelledby="history-title">
+        <h2 id="history-title">История событий</h2>
+        <p id="no-events" hidden>Событий пока нет.</p>
+        <ol id="events"></ol>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
